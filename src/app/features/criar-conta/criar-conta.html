@@ -1,0 +1,160 @@
+<app-layout-autenticacao
+  titulo="Criar conta"
+  subtitulo="Preencha os dados para se cadastrar"
+>
+  <form
+    class="criar-conta-formulario"
+    [formGroup]="formulario"
+    (ngSubmit)="aoEnviar()"
+    novalidate
+  >
+    <div class="campo-grupo">
+      <label class="campo-label" for="cadastro-nome">
+        Nome completo<span class="campo-asterisco" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="cadastro-nome"
+        type="text"
+        pInputText
+        formControlName="nomeCompleto"
+        placeholder="Seu nome completo"
+        autocomplete="name"
+        [invalid]="
+          formulario.controls.nomeCompleto.invalid && formulario.controls.nomeCompleto.touched
+        "
+      />
+      @if (
+        formulario.controls.nomeCompleto.touched &&
+        formulario.controls.nomeCompleto.hasError('required')
+      ) {
+        <small class="campo-erro">O nome completo é obrigatório.</small>
+      } @else if (
+        formulario.controls.nomeCompleto.touched &&
+        formulario.controls.nomeCompleto.hasError('minlength')
+      ) {
+        <small class="campo-erro">Informe pelo menos 3 caracteres.</small>
+      }
+    </div>
+
+    <div class="campo-grupo">
+      <label class="campo-label" for="cadastro-email">
+        E-mail<span class="campo-asterisco" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="cadastro-email"
+        type="email"
+        pInputText
+        formControlName="email"
+        placeholder="seu@email.com"
+        autocomplete="email"
+        [invalid]="formulario.controls.email.invalid && formulario.controls.email.touched"
+      />
+      @if (formulario.controls.email.touched && formulario.controls.email.hasError('required')) {
+        <small class="campo-erro">O e-mail é obrigatório.</small>
+      } @else if (formulario.controls.email.touched && formulario.controls.email.hasError('email')) {
+        <small class="campo-erro">Informe um e-mail válido.</small>
+      }
+    </div>
+
+    <div class="campo-grupo">
+      <label class="campo-label" for="cadastro-cpf">
+        CPF<span class="campo-asterisco" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="cadastro-cpf"
+        type="text"
+        pInputText
+        formControlName="cpf"
+        placeholder="000.000.000-00"
+        [invalid]="formulario.controls.cpf.invalid && formulario.controls.cpf.touched"
+      />
+      @if (formulario.controls.cpf.touched && formulario.controls.cpf.hasError('required')) {
+        <small class="campo-erro">O CPF é obrigatório.</small>
+      }
+    </div>
+
+    <div class="campo-grupo">
+      <label class="campo-label" for="cadastro-telefone">
+        Telefone<span class="campo-asterisco" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="cadastro-telefone"
+        type="tel"
+        pInputText
+        formControlName="telefone"
+        placeholder="(00) 00000-0000"
+        autocomplete="tel"
+        [invalid]="formulario.controls.telefone.invalid && formulario.controls.telefone.touched"
+      />
+      @if (
+        formulario.controls.telefone.touched && formulario.controls.telefone.hasError('required')
+      ) {
+        <small class="campo-erro">O telefone é obrigatório.</small>
+      }
+    </div>
+
+    <div class="campo-grupo">
+      <label class="campo-label" for="cadastro-senha">
+        Senha<span class="campo-asterisco" aria-hidden="true">*</span>
+      </label>
+      <p-password
+        inputId="cadastro-senha"
+        formControlName="senha"
+        [feedback]="false"
+        [toggleMask]="true"
+        placeholder="Crie uma senha"
+        autocomplete="new-password"
+        fluid
+        [invalid]="formulario.controls.senha.invalid && formulario.controls.senha.touched"
+      />
+      @if (formulario.controls.senha.touched && formulario.controls.senha.hasError('required')) {
+        <small class="campo-erro">A senha é obrigatória.</small>
+      } @else if (
+        formulario.controls.senha.touched && formulario.controls.senha.hasError('minlength')
+      ) {
+        <small class="campo-erro">A senha deve ter pelo menos 6 caracteres.</small>
+      }
+    </div>
+
+    <div class="campo-grupo">
+      <label class="campo-label" for="cadastro-confirmar-senha">
+        Confirmar senha<span class="campo-asterisco" aria-hidden="true">*</span>
+      </label>
+      <p-password
+        inputId="cadastro-confirmar-senha"
+        formControlName="confirmarSenha"
+        [feedback]="false"
+        [toggleMask]="true"
+        placeholder="Repita a senha"
+        autocomplete="new-password"
+        fluid
+        [invalid]="
+          formulario.controls.confirmarSenha.touched &&
+          (formulario.controls.confirmarSenha.invalid || formulario.hasError('senhasDiferentes'))
+        "
+      />
+      @if (
+        formulario.controls.confirmarSenha.touched &&
+        formulario.controls.confirmarSenha.hasError('required')
+      ) {
+        <small class="campo-erro">A confirmação de senha é obrigatória.</small>
+      } @else if (
+        formulario.controls.confirmarSenha.touched && formulario.hasError('senhasDiferentes')
+      ) {
+        <small class="campo-erro">As senhas não conferem.</small>
+      }
+    </div>
+
+    <p-button
+      type="submit"
+      label="Criar conta"
+      fluid
+      [disabled]="formulario.invalid"
+    />
+
+    <p class="criar-conta-rodape">
+      Já tem conta?
+      <a class="link" routerLink="/login">Entrar</a>
+    </p>
+  </form>
+</app-layout-autenticacao>
