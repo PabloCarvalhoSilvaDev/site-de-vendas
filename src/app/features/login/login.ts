@@ -4,10 +4,11 @@ import { Button } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
 import { Password } from 'primeng/password';
 import { LayoutAutenticacao } from '../../shared/layout-autenticacao/layout-autenticacao';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  imports: [LayoutAutenticacao, ReactiveFormsModule, InputText, Password, Button],
+  imports: [LayoutAutenticacao, ReactiveFormsModule, InputText, Password, Button, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,9 +19,7 @@ export class Login {
   readonly formulario = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
     senha: ['', [Validators.required, Validators.minLength(6)]],
-  },
-    { updateOn: 'blur' },
-  );
+  });
 
   aoEnviar(): void {
     if (this.formulario.invalid) {
