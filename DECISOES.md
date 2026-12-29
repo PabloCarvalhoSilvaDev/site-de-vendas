@@ -46,3 +46,24 @@ Manter um arquivo `DECISOES.md` na raiz do repositório utilizando o formato sim
 ### Consequências
 - **Positivas:** Histórico centralizado, fácil de ler no GitHub e rápido de atualizar conforme o projeto evolui.
 - **Negativas:** Se o número de decisões crescer muito no futuro, pode ser necessário migrar para arquivos separados em `docs/adr/`.
+
+---
+
+## [002] Criação de layout reutilizável para telas de autenticação
+
+- **Data:** 2026-12-29
+- **Status:** Aceita
+
+### Contexto
+As telas de autenticação (como login, cadastro e recuperação de senha) compartilham a mesma estrutura visual: logo da marca e um card centralizado contendo um formulário, sem o shell principal (`Principal`) da aplicação.
+
+### Decisão
+Criar o componente reutilizável `LayoutAutenticacao` em `src/app/shared/layout-autenticacao/`, utilizando projeção de conteúdo (`<ng-content />`) dentro de um `p-card` do PrimeNG e inputs (`nomeMarca`, `titulo`, `subtitulo`) para customização.
+
+### Alternativas consideradas
+- **Duplicar a estrutura HTML/CSS em cada tela de autenticação:** Mais rápido no início, mas gera repetição de código e dificulta manter consistência visual.
+- **Usar uma rota pai exclusiva no `app.routes.ts` com `<router-outlet />`:** Funciona bem, mas exige configuração extra de rotas filhas para passar `titulo` e `subtitulo` dinamicamente.
+
+### Consequências
+- **Positivas:** Otimiza o desenvolvimento de novas telas de autenticação, garante consistência visual e mantém o código DRY.
+- **Negativas:** Cada tela de autenticação precisa importar e envolver seu conteúdo com `<app-layout-autenticacao>`.
