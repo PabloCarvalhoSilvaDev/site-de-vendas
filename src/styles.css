@@ -6,7 +6,7 @@
   --cor-marca: #dd0031;
   --cor-marca-escura: #c3002f;
   --cor-superficie: #ffffff;
-  --cor-fundo: #fff7f8;
+  --cor-fundo: #fcf5eb;
   --cor-texto: #1a1a1a;
   --cor-texto-suave: #4a4a4a;
   --cor-texto-invertido: #ffffff;
@@ -53,4 +53,10 @@ body {
 .campo-erro {
   font-size: 0.8125rem;
   color: var(--cor-marca-escura);
+}
+
+.link {
+  color: #c2441c;
+  cursor: pointer;
+  text-decoration: underline;
 }
