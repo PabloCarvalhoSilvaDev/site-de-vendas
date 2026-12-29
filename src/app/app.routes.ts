@@ -46,6 +46,11 @@ export const routes: Routes = [
       import('./features/esqueci-senha/esqueci-senha').then((m) => m.EsqueciSenha),
   },
   {
+    path: 'nova-senha',
+    title: 'Nova senha',
+    loadComponent: () => import('./features/nova-senha/nova-senha').then((m) => m.NovaSenha),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
