@@ -1,0 +1,88 @@
+<app-layout-autenticacao
+  titulo="Nova senha"
+  subtitulo="Defina sua nova senha de acesso"
+>
+  @if (linkInvalido()) {
+    <div class="nova-senha-alerta-erro" role="alert">
+      <i class="pi pi-exclamation-circle nova-senha-alerta-erro__icone" aria-hidden="true"></i>
+      <p class="nova-senha-alerta-erro__texto">
+        Este link já foi utilizado ou expirou. Solicite um novo link para redefinir sua senha.
+      </p>
+    </div>
+  }
+
+  <form
+    class="nova-senha-formulario"
+    [formGroup]="formulario"
+    (ngSubmit)="aoEnviar()"
+    novalidate
+  >
+    <div class="campo-grupo">
+      <label class="campo-label" for="nova-senha">
+        Nova senha<span class="campo-asterisco" aria-hidden="true">*</span>
+      </label>
+      <p-password
+        inputId="nova-senha"
+        formControlName="novaSenha"
+        [feedback]="false"
+        [toggleMask]="true"
+        placeholder="Digite a nova senha"
+        autocomplete="new-password"
+        fluid
+        [invalid]="formulario.controls.novaSenha.invalid && formulario.controls.novaSenha.touched"
+      />
+      @if (
+        formulario.controls.novaSenha.touched &&
+        formulario.controls.novaSenha.hasError('required')
+      ) {
+        <small class="campo-erro">A nova senha é obrigatória.</small>
+      } @else if (
+        formulario.controls.novaSenha.touched &&
+        formulario.controls.novaSenha.hasError('minlength')
+      ) {
+        <small class="campo-erro">A senha deve ter pelo menos 6 caracteres.</small>
+      }
+    </div>
+
+    <div class="campo-grupo">
+      <label class="campo-label" for="confirmar-nova-senha">
+        Confirmar nova senha<span class="campo-asterisco" aria-hidden="true">*</span>
+      </label>
+      <p-password
+        inputId="confirmar-nova-senha"
+        formControlName="confirmarNovaSenha"
+        [feedback]="false"
+        [toggleMask]="true"
+        placeholder="Repita a nova senha"
+        autocomplete="new-password"
+        fluid
+        [invalid]="
+          formulario.controls.confirmarNovaSenha.touched &&
+          (formulario.controls.confirmarNovaSenha.invalid || formulario.hasError('senhasDiferentes'))
+        "
+      />
+      @if (
+        formulario.controls.confirmarNovaSenha.touched &&
+        formulario.controls.confirmarNovaSenha.hasError('required')
+      ) {
+        <small class="campo-erro">A confirmação da nova senha é obrigatória.</small>
+      } @else if (
+        formulario.controls.confirmarNovaSenha.touched &&
+        formulario.hasError('senhasDiferentes')
+      ) {
+        <small class="campo-erro">As senhas não conferem.</small>
+      }
+    </div>
+
+    <p-button
+      type="submit"
+      label="Salvar nova senha"
+      fluid
+      [disabled]="formulario.invalid"
+    />
+  </form>
+
+  <p class="nova-senha-rodape">
+    <a class="link" routerLink="/login">Voltar para o login</a>
+  </p>
+</app-layout-autenticacao>

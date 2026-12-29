@@ -1,0 +1,34 @@
+.nova-senha-alerta-erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-marca-suave);
+  color: var(--cor-marca-escura);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.nova-senha-alerta-erro__icone {
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  flex-shrink: 0;
+}
+
+.nova-senha-alerta-erro__texto {
+  margin: 0;
+}
+
+.nova-senha-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.nova-senha-rodape {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
