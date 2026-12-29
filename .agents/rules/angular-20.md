@@ -1,7 +1,11 @@
 ---
+trigger: glob
+globs:
+  - "**/*.ts"
+  - "**/*.html"
+  - "**/*.scss"
+  - "**/*.css"
 description: Angular 20, TypeScript, acessibilidade e arquitetura deste template (core/shared/layout/features, pt-BR).
-globs: "**/*.{ts,html,scss,css}"
-alwaysApply: false
 ---
 
 # Angular 20 — padrões deste repositório
