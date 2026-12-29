@@ -6,7 +6,7 @@
   --cor-marca: #dd0031;
   --cor-marca-escura: #c3002f;
   --cor-superficie: #ffffff;
-  --cor-fundo: #fff7f8;
+  --cor-fundo: #fcf5eb;
   --cor-texto: #1a1a1a;
   --cor-texto-suave: #4a4a4a;
   --cor-texto-invertido: #ffffff;
@@ -29,4 +29,34 @@ body {
 :focus-visible {
   outline: 2px solid var(--cor-marca);
   outline-offset: 2px;
+}
+
+/* Formulários: campos obrigatórios e asterisco (*) */
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.campo-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.campo-asterisco {
+  color: var(--cor-marca);
+  font-weight: 700;
+  margin-left: 0.125rem;
+}
+
+.campo-erro {
+  font-size: 0.8125rem;
+  color: var(--cor-marca-escura);
+}
+
+.link {
+  color: #c2441c;
+  cursor: pointer;
+  text-decoration: underline;
 }

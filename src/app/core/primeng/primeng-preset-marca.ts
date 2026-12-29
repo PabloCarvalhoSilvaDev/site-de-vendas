@@ -10,7 +10,7 @@ export const presetPrimengMarca = definePreset(Aura, {
       200: '#fbd6de',
       300: '#f5a8b8',
       400: '#e54c6c',
-      500: '#dd0031',
+      500: '#c2441c',
       600: '#c3002f',
       700: '#9a0025',
       800: '#71001b',

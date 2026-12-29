@@ -1,6 +1,6 @@
 ---
+trigger: always_on
 description: Padrões Angular PROIBIDOS neste repositório — o Agent NUNCA deve gerar ou reintroduzir estes itens.
-alwaysApply: true
 ---
 
 # Angular — proibido (sempre)
@@ -47,4 +47,4 @@ Exemplo:
 - `standalone: true` explícito no decorator (padrão implícito no Angular 20+)
 - `signal.mutate()` — use `set` / `update`
 
-Regras completas de arquitetura: `@angular-20.mdc` (quando arquivos `.ts`/`.html` estiverem em contexto).
+Regras completas de arquitetura: veja `angular-20.md` (ativada automaticamente para arquivos `.ts`, `.html`, `.scss` e `.css`).
