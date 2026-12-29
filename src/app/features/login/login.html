@@ -47,12 +47,18 @@
       } @else if (formulario.controls.senha.touched && formulario.controls.senha.hasError('minlength')) {
         <small class="campo-erro">A senha deve ter pelo menos 6 caracteres.</small>
       }
+
+      <a routerLink="EsqueciSenha" class="link">Esqueci a senha</a>
+
     </div>
 
     <p-button
       type="submit"
       label="Entrar"
       fluid
+      [disabled]="formulario.invalid"
     />
+
+    <p>Ainda não criou sua conta? <a routerLink="CriarConta" class="link">Criar conta</a> </p>
   </form>
 </app-layout-autenticacao>

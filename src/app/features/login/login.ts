@@ -18,7 +18,9 @@ export class Login {
   readonly formulario = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
     senha: ['', [Validators.required, Validators.minLength(6)]],
-  });
+  },
+    { updateOn: 'blur' },
+  );
 
   aoEnviar(): void {
     if (this.formulario.invalid) {
