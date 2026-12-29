@@ -1,0 +1,50 @@
+<app-layout-autenticacao
+  titulo="Esqueci a senha"
+  subtitulo="Informe o e-mail da conta e enviaremos um link para criar uma nova senha"
+>
+  <form
+    class="esqueci-senha-formulario"
+    [formGroup]="formulario"
+    (ngSubmit)="aoEnviar()"
+    novalidate
+  >
+    <div class="campo-grupo">
+      <label class="campo-label" for="esqueci-email">
+        E-mail<span class="campo-asterisco" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="esqueci-email"
+        type="email"
+        pInputText
+        formControlName="email"
+        placeholder="seu@email.com"
+        autocomplete="email"
+        [invalid]="formulario.controls.email.invalid && formulario.controls.email.touched"
+      />
+      @if (formulario.controls.email.touched && formulario.controls.email.hasError('required')) {
+        <small class="campo-erro">O e-mail é obrigatório.</small>
+      } @else if (formulario.controls.email.touched && formulario.controls.email.hasError('email')) {
+        <small class="campo-erro">Informe um e-mail válido.</small>
+      }
+    </div>
+
+    <p-button
+      type="submit"
+      label="Enviar link"
+      fluid
+      [disabled]="formulario.invalid"
+    />
+  </form>
+
+  <div class="esqueci-senha-aviso" role="note">
+    <i class="pi pi-envelope esqueci-senha-aviso__icone" aria-hidden="true"></i>
+    <p class="esqueci-senha-aviso__texto">
+      Se o e-mail estiver cadastrado, o link chegará em até 5 minutos. Ele vale por 10 minutos
+      após o envio e só pode ser usado uma vez.
+    </p>
+  </div>
+
+  <p class="esqueci-senha-rodape">
+    <a class="link" routerLink="/login">Voltar para o login</a>
+  </p>
+</app-layout-autenticacao>
