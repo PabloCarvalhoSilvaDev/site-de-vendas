@@ -1,0 +1,33 @@
+<main class="layout-autenticacao__container">
+  <header class="layout-autenticacao__marca" aria-label="Identidade da marca">
+    <svg
+      class="layout-autenticacao__logo"
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect width="36" height="36" rx="10" fill="var(--cor-marca)" />
+      <path
+        d="M11 14.5L18 10L25 14.5V22.5L18 27L11 22.5V14.5Z"
+        stroke="var(--cor-texto-invertido)"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <circle cx="18" cy="18.5" r="2.5" fill="var(--cor-texto-invertido)" />
+    </svg>
+    <span class="layout-autenticacao__nome-marca">{{ nomeMarca() }}</span>
+  </header>
+
+  <p-card class="layout-autenticacao__card">
+    @if (titulo()) {
+      <h1 class="layout-autenticacao__titulo">{{ titulo() }}</h1>
+    }
+    @if (subtitulo()) {
+      <p class="layout-autenticacao__subtitulo">{{ subtitulo() }}</p>
+    }
+
+    <div class="layout-autenticacao__formulario">
+      <ng-content />
+    </div>
+  </p-card>
+</main>
