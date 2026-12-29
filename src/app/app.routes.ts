@@ -40,6 +40,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/criar-conta/criar-conta').then((m) => m.CriarConta),
   },
   {
+    path: 'esqueci-senha',
+    title: 'Esqueci a senha',
+    loadComponent: () =>
+      import('./features/esqueci-senha/esqueci-senha').then((m) => m.EsqueciSenha),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
