@@ -35,6 +35,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/login/login').then((m) => m.Login),
   },
   {
+    path: 'criar-conta',
+    title: 'Criar conta',
+    loadComponent: () => import('./features/criar-conta/criar-conta').then((m) => m.CriarConta),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
