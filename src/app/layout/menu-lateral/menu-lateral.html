@@ -1,17 +1,22 @@
 <div class="menu-lateral">
-  <div class="menu-lateral__titulo">Menu</div>
+  <div class="menu-lateral__marca">
+    <div class="menu-lateral__logo-icone" aria-hidden="true">
+      <i class="pi pi-shopping-bag"></i>
+    </div>
+    <div>
+      <div class="menu-lateral__nome">Site de Vendas</div>
+      <div class="menu-lateral__subtitulo">PAINEL</div>
+    </div>
+  </div>
 
   <nav class="menu-lateral__nav" aria-label="Menu lateral">
     <a routerLink="/" routerLinkActive="is-ativo" [routerLinkActiveOptions]="{ exact: true }">
-      Início
+      <i class="pi pi-home" aria-hidden="true"></i>
+      <span>Início</span>
     </a>
-    <a routerLink="/sobre" routerLinkActive="is-ativo">Sobre</a>
-    <a routerLink="/produtos" routerLinkActive="is-ativo">Produtos</a>
-    <a routerLink="/empresas" routerLinkActive="is-ativo">Empresas</a>
+    <a routerLink="/admin/produtos" routerLinkActive="is-ativo">
+      <i class="pi pi-tag" aria-hidden="true"></i>
+      <span>Produtos</span>
+    </a>
   </nav>
-
-  <button type="button" class="menu-lateral__sair" (click)="sair()">
-    <i class="pi pi-sign-out" aria-hidden="true"></i>
-    <span>Sair</span>
-  </button>
 </div>

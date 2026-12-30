@@ -15,11 +15,11 @@
   width: 2.5rem;
   height: 3px;
   margin-top: 0.5rem;
-  background: var(--cor-marca);
+  background: var(--cor-texto);
   border-radius: 999px;
 }
 
 .cabecalho-pagina p {
   margin: 0.5rem 0 0;
-  color: var(--cor-texto-suave);
+  color: var(--cor-texto);
 }

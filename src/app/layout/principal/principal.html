@@ -1,36 +1,49 @@
 <div class="principal">
-  <header class="principal__cabecalho">
-    <button
-      type="button"
-      class="principal__alternar"
-      (click)="alternarMenuLateral()"
-      aria-label="Alternar menu lateral"
-      aria-controls="menu-lateral"
-      [attr.aria-expanded]="menuLateralAberto"
-    >
-      <i class="pi pi-bars"></i>
-    </button>
+  <aside
+    id="menu-lateral"
+    class="principal__menu"
+    [class.is-recolhido]="!menuLateralAberto"
+    [attr.aria-hidden]="!menuLateralAberto"
+    [attr.inert]="!menuLateralAberto ? '' : null"
+  >
+    <app-menu-lateral />
+  </aside>
 
-    <a routerLink="/" class="principal__marca">Arquitetura Angular</a>
+  <div class="principal__coluna">
+    <header class="principal__cabecalho">
+      <div class="principal__cabecalho-esquerda">
+        <button
+          type="button"
+          class="principal__alternar"
+          (click)="alternarMenuLateral()"
+          aria-label="Alternar menu lateral"
+          aria-controls="menu-lateral"
+          [attr.aria-expanded]="menuLateralAberto"
+        >
+          <i class="pi pi-bars" aria-hidden="true"></i>
+        </button>
+      </div>
 
-    <span class="principal__usuario">{{ nomeUsuario }}</span>
-  </header>
+      <div class="principal__cabecalho-acoes">
+        <a routerLink="/cliente" class="principal__btn-loja">
+          <i class="pi pi-shop" aria-hidden="true"></i>
+          <span>Ir para a loja</span>
+        </a>
 
-  <div class="principal__corpo">
-    <aside
-      id="menu-lateral"
-      class="principal__menu"
-      [class.is-recolhido]="!menuLateralAberto"
-      [attr.aria-hidden]="!menuLateralAberto"
-      [attr.inert]="!menuLateralAberto ? '' : null"
-    >
-      <app-menu-lateral />
-    </aside>
+        <span class="principal__usuario">
+          <i class="pi pi-user" aria-hidden="true"></i>
+          <span>{{ nomeUsuario }}</span>
+        </span>
+
+        <button type="button" class="principal__sair" (click)="sair()">
+          <i class="pi pi-sign-out" aria-hidden="true"></i>
+          <span>Sair</span>
+        </button>
+      </div>
+    </header>
 
     <main class="principal__conteudo">
       <router-outlet />
     </main>
   </div>
-
-  <footer class="principal__rodape">@Desenvolvido por Pablo Carvalho Silva</footer>
 </div>

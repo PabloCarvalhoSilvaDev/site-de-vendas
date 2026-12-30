@@ -2,16 +2,16 @@
 @import 'primeicons/primeicons.css';
 
 :root {
-  /* Marca Angular (escudo oficial): vermelho #DD0031 e #C3002F */
-  --cor-marca: #dd0031;
-  --cor-marca-escura: #c3002f;
+  --cor-marca: #c4411c;
+  --cor-marca-escura: #a63515;
+  --cor-marca-suave: #fbeae4;
+  --cor-sidebar: #231710;
   --cor-superficie: #ffffff;
-  --cor-fundo: #fcf5eb;
-  --cor-texto: #1a1a1a;
-  --cor-texto-suave: #4a4a4a;
+  --cor-fundo: #faf6f0;
+  --cor-texto: #231710;
+  --cor-texto-suave: #6e6259;
   --cor-texto-invertido: #ffffff;
-  --cor-borda: #f0c9d0;
-  --cor-marca-suave: #fdecef;
+  --cor-borda: #e8dfd3;
 }
 
 *,
