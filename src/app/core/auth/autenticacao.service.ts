@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 
 export type PerfilUsuario = 'administrador' | 'cliente';
 
@@ -7,5 +7,8 @@ export type PerfilUsuario = 'administrador' | 'cliente';
 })
 export class AutenticacaoService {
   readonly estaAutenticado = signal(false);
-  readonly perfil = signal<PerfilUsuario | null>(null);
+  readonly perfis = signal<PerfilUsuario[]>([]);
+
+  readonly ehAdministrador = computed(() => this.perfis().includes('administrador'));
+  readonly ehCliente = computed(() => this.perfis().includes('cliente'));
 }
