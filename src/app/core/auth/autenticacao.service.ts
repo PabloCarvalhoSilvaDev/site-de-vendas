@@ -6,7 +6,7 @@ export type PerfilUsuario = 'administrador' | 'cliente';
   providedIn: 'root',
 })
 export class AutenticacaoService {
-  readonly estaAutenticado = signal(false);
+  readonly estaAutenticado = signal(true);
   readonly perfis = signal<PerfilUsuario[]>([]);
 
   readonly ehAdministrador = computed(() => this.perfis().includes('administrador'));
