@@ -14,6 +14,15 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/clientes/inicio/inicio').then((m) => m.Inicio),
       },
+      {
+    path: 'admin',
+    canActivate: [autenticadoGuard],
+    loadChildren: () =>
+      import('./features/administradores/administradores.routes').then(
+        (m) => m.ADMINISTRADORES_ROUTES,
+      ),
+  },
+
     ],
   },
   {
@@ -28,14 +37,7 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/clientes/clientes.routes').then((m) => m.CLIENTES_ROUTES),
   },
-  {
-    path: 'admin',
-    canActivate: [autenticadoGuard],
-    loadChildren: () =>
-      import('./features/administradores/administradores.routes').then(
-        (m) => m.ADMINISTRADORES_ROUTES,
-      ),
-  },
+
   {
     path: '**',
     redirectTo: '',
