@@ -108,3 +108,24 @@ Criar um arquivo `<dominio>.routes.ts` dentro de cada domínio (iniciando com `s
 ### Consequências
 - **Positivas:** `app.routes.ts` enxuto, facilidade para aplicar guards e providers por domínio inteiro, lazy loading por área e melhor escalabilidade.
 - **Negativas:** Mais arquivos `.routes.ts` para manter, um salto extra ao localizar rotas e necessidade de atenção à ordem no `app.routes.ts` quando houver múltiplos `path: ''` antes do fallback `**`.
+
+---
+
+## [005] Múltiplos perfis por usuário e escolha de área após login
+
+- **Data:** 2026-12-29
+- **Status:** Aceita
+
+### Contexto
+No modelo de dados do projeto, os perfis ficam em uma tabela separada associada aos usuários. Um usuário administrador também possui o perfil de cliente, enquanto um usuário cliente possui apenas o perfil de cliente.
+
+### Decisão
+Utilizar uma lista de perfis (`perfis: PerfilUsuario[]`) no `AutenticacaoService` e prever uma tela de seleção de área após o login para usuários que possuam ambos os perfis (`administrador` e `cliente`), redirecionando usuários com perfil único diretamente para sua área.
+
+### Alternativas consideradas
+- **Ter apenas um campo `perfil` único por usuário:** Impediria que o administrador navegasse e testasse a experiência de cliente com a mesma conta.
+- **Criar telas de login separadas para admin e cliente:** Duplicaria o fluxo de autenticação sem necessidade.
+
+### Consequências
+- **Positivas:** Fluxo unificado de login, flexibilidade para múltiplos perfis por usuário e melhor experiência para administradores que também compram/acessam como clientes.
+- **Negativas:** Exige uma tela intermediária de seleção de área quando `perfis().length > 1`.
