@@ -45,3 +45,33 @@
   outline: 2px solid var(--cor-marca);
   outline-offset: 2px;
 }
+
+.menu-lateral__sair {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto-suave);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.menu-lateral__sair:hover {
+  background: var(--cor-marca-suave);
+  color: var(--cor-marca-escura);
+}
+
+.menu-lateral__sair:focus-visible {
+  outline: 2px solid var(--cor-marca);
+  outline-offset: 2px;
+}

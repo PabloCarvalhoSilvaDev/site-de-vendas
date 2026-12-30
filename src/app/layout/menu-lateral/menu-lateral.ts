@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AutenticacaoService } from '../../core/auth/autenticacao.service';
 
 @Component({
   selector: 'app-menu-lateral',
@@ -9,4 +9,13 @@ import { ChangeDetectionStrategy } from '@angular/core';
   styleUrl: './menu-lateral.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MenuLateral {}
+export class MenuLateral {
+  private readonly auth = inject(AutenticacaoService);
+  private readonly router = inject(Router);
+
+  protected sair(): void {
+    this.auth.estaAutenticado.set(false);
+    this.auth.perfis.set([]);
+    void this.router.navigate(['/login']);
+  }
+}
