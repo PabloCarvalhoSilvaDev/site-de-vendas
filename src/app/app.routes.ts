@@ -32,23 +32,26 @@ export const routes: Routes = [
   {
     path: 'login',
     title: 'Entrar',
-    loadComponent: () => import('./features/login/login').then((m) => m.Login),
+    loadComponent: () =>
+      import('./features/autenticacao/login/login').then((m) => m.Login),
   },
   {
     path: 'criar-conta',
     title: 'Criar conta',
-    loadComponent: () => import('./features/criar-conta/criar-conta').then((m) => m.CriarConta),
+    loadComponent: () =>
+      import('./features/autenticacao/criar-conta/criar-conta').then((m) => m.CriarConta),
   },
   {
     path: 'esqueci-senha',
     title: 'Esqueci a senha',
     loadComponent: () =>
-      import('./features/esqueci-senha/esqueci-senha').then((m) => m.EsqueciSenha),
+      import('./features/autenticacao/esqueci-senha/esqueci-senha').then((m) => m.EsqueciSenha),
   },
   {
     path: 'nova-senha',
     title: 'Nova senha',
-    loadComponent: () => import('./features/nova-senha/nova-senha').then((m) => m.NovaSenha),
+    loadComponent: () =>
+      import('./features/autenticacao/nova-senha/nova-senha').then((m) => m.NovaSenha),
   },
   {
     path: '**',

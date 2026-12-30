@@ -9,7 +9,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { Password } from 'primeng/password';
-import { LayoutAutenticacao } from '../../shared/layout-autenticacao/layout-autenticacao';
+import { LayoutAutenticacao } from '../../../shared/layout-autenticacao/layout-autenticacao';
 
 function validarSenhasIguais(grupo: AbstractControl): ValidationErrors | null {
   const novaSenha = grupo.get('novaSenha')?.value;
