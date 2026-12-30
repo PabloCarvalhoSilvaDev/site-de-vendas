@@ -67,3 +67,44 @@ Criar o componente reutilizável `LayoutAutenticacao` em `src/app/shared/layout-
 ### Consequências
 - **Positivas:** Otimiza o desenvolvimento de novas telas de autenticação, garante consistência visual e mantém o código DRY.
 - **Negativas:** Cada tela de autenticação precisa importar e envolver seu conteúdo com `<app-layout-autenticacao>`.
+
+---
+
+## [003] Organização de features por domínio (`autenticacao`, `administrador`, `cliente`)
+
+- **Data:** 2026-12-29
+- **Status:** Aceita
+
+### Contexto
+Com o aumento do número de telas (login, criar conta, esqueci a senha, nova senha) e a previsão de áreas distintas para administrador e cliente, manter todas as pastas soltas diretamente em `src/app/features/` dificultaria a navegação e a manutenção.
+
+### Decisão
+Agrupar as features por domínio dentro de `src/app/features/`, iniciando com `src/app/features/autenticacao/` para reunir `login`, `criar-conta`, `esqueci-senha` e `nova-senha`, e seguindo o mesmo padrão futuramente para `administrador/` e `cliente/`.
+
+### Alternativas consideradas
+- **Manter todas as telas no mesmo nível em `src/app/features/`:** Simples no começo, mas gera poluição visual quando o projeto cresce.
+- **Organizar por tipo técnico (`components/`, `pages/`, `services/`):** Quebra a coesão por domínio e contraria o padrão *feature-first* adotado no projeto.
+
+### Consequências
+- **Positivas:** Melhor legibilidade, escalabilidade e separação clara entre fluxos de autenticação, área do administrador e área do cliente.
+- **Negativas:** Caminhos de importação relativos para `shared/` ganham um nível a mais (`../../../shared/...`).
+
+---
+
+## [004] Separação de rotas por domínio com `loadChildren`
+
+- **Data:** 2026-12-29
+- **Status:** Aceita
+
+### Contexto
+Com a organização das features por domínio (`autenticacao`, `administrador`, `cliente`), concentrar todas as rotas diretamente no `app.routes.ts` faria o arquivo crescer demais e dificultaria a aplicação de guards por área.
+
+### Decisão
+Criar um arquivo `<dominio>.routes.ts` dentro de cada domínio (iniciando com `src/app/features/autenticacao/autenticacao.routes.ts`) e carregá-lo no `app.routes.ts` via `loadChildren`.
+
+### Alternativas consideradas
+- **Manter todas as rotas com `loadComponent` direto no `app.routes.ts`:** Funciona para poucas telas, mas mistura rotas de domínios diferentes e obriga repetir guards em cada rota individual.
+
+### Consequências
+- **Positivas:** `app.routes.ts` enxuto, facilidade para aplicar guards e providers por domínio inteiro, lazy loading por área e melhor escalabilidade.
+- **Negativas:** Mais arquivos `.routes.ts` para manter, um salto extra ao localizar rotas e necessidade de atenção à ordem no `app.routes.ts` quando houver múltiplos `path: ''` antes do fallback `**`.
