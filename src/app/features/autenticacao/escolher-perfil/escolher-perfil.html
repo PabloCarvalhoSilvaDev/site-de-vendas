@@ -1,0 +1,56 @@
+<main class="escolher-perfil">
+  <header class="escolher-perfil__cabecalho">
+    <h1 class="escolher-perfil__titulo">Onde você quer entrar?</h1>
+    <p class="escolher-perfil__subtitulo">
+      Sua conta é de administrador. Você pode trocar depois pelo menu.
+    </p>
+  </header>
+
+  <div class="escolher-perfil__opcoes">
+    <section class="escolher-perfil-card">
+      <div class="escolher-perfil-card__icone-box" aria-hidden="true">
+        <i class="pi pi-shop"></i>
+      </div>
+      <h2 class="escolher-perfil-card__titulo">Loja</h2>
+      <p class="escolher-perfil-card__descricao">
+        Navegar no catálogo, montar carrinho e fazer pedidos como cliente.
+      </p>
+      <div class="escolher-perfil-card__acao">
+        <p-button
+          label="Ir para a loja"
+          icon="pi pi-chevron-right"
+          iconPos="right"
+          [rounded]="true"
+          [outlined]="true"
+          severity="secondary"
+          routerLink="/cliente"
+        />
+      </div>
+    </section>
+
+    <section class="escolher-perfil-card">
+      <div class="escolher-perfil-card__icone-box" aria-hidden="true">
+        <i class="pi pi-sliders-h"></i>
+      </div>
+      <h2 class="escolher-perfil-card__titulo">Painel administrativo</h2>
+      <p class="escolher-perfil-card__descricao">
+        Gerenciar catálogo, estoque, pedidos, administradores e auditoria.
+      </p>
+      <div class="escolher-perfil-card__acao">
+        <p-button
+          label="Abrir o painel"
+          icon="pi pi-chevron-right"
+          iconPos="right"
+          [rounded]="true"
+          [outlined]="true"
+          severity="secondary"
+          routerLink="/admin"
+        />
+      </div>
+    </section>
+  </div>
+
+  <p class="escolher-perfil__rodape">
+    <a class="link" routerLink="/login" (click)="sair()">Sair</a>
+  </p>
+</main>

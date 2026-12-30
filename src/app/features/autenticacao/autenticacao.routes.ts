@@ -21,4 +21,9 @@ export const AUTENTICACAO_ROUTES: Routes = [
     title: 'Nova senha',
     loadComponent: () => import('./nova-senha/nova-senha').then((m) => m.NovaSenha),
   },
+  {
+    path: 'escolher-perfil',
+    title: 'Escolher perfil',
+    loadComponent: () => import('./escolher-perfil/escolher-perfil').then((m) => m.EscolherPerfil),
+  },
 ];
