@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { ChangeDetectionStrategy } from '@angular/core';
-import { CabecalhoPagina } from '../../shared/cabecalho-pagina/cabecalho-pagina';
+import { CabecalhoPagina } from '../../../shared/cabecalho-pagina/cabecalho-pagina';
 
 @Component({
-  selector: 'app-sobre',
+  selector: 'app-inicio',
   imports: [CabecalhoPagina],
-  templateUrl: './sobre.html',
-  styleUrl: './sobre.css',
+  templateUrl: './inicio.html',
+  styleUrl: './inicio.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Sobre {}
+export class Inicio {}
