@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { TableModule } from 'primeng/table';
 
 @Component({
   selector: 'app-administradores',
-  imports: [],
+  imports: [TableModule],
   templateUrl: './administradores.html',
   styleUrl: './administradores.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Administradores {
-
-}
+export class Administradores {}
