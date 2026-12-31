@@ -1,0 +1,50 @@
+<div class="tabela">
+  <div class="tabela__rolagem">
+    <table>
+      <thead>
+        <tr>
+          @for (coluna of colunas(); track coluna.campo) {
+            <th
+              scope="col"
+              [style.text-align]="coluna.alinhamento ?? 'left'"
+              [style.width]="coluna.largura ?? null"
+            >
+              {{ coluna.titulo }}
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (linha of linhas(); track linha.id) {
+          <tr>
+            @for (coluna of colunas(); track coluna.campo) {
+              <td [style.text-align]="coluna.alinhamento ?? 'left'">
+                @if (templateCelula(coluna.campo); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{
+                      $implicit: linha,
+                      valor: linha[coluna.campo],
+                    }"
+                  />
+                } @else {
+                  {{ valorFormatado(linha, coluna) }}
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td class="tabela__vazia" [attr.colspan]="colunas().length || 1">
+              {{ mensagemVazia() }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (rodape()) {
+    <footer class="tabela__rodape">{{ rodape() }}</footer>
+  }
+</div>
