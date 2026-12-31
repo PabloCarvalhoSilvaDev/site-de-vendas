@@ -9,7 +9,19 @@ export const ADMINISTRADORES_ROUTES: Routes = [
   {
     path: 'produtos',
     title: 'Produtos',
-    loadComponent: () => import('./produtos/produtos').then((m) => m.Produtos),
+    loadComponent: () => import('./produtos/produtos-lista/produtos').then((m) => m.Produtos),
+  },
+    {
+    path: 'produtos/novo',
+    title: 'Criar produto',
+    loadComponent: () =>
+      import('./produtos/produto-formulario/produto-formulario').then((m) => m.ProdutoFormulario),
+  },
+  {
+    path: 'produtos/:id/editar',
+    title: 'Editar produto',
+    loadComponent: () =>
+      import('./produtos/produto-formulario/produto-formulario').then((m) => m.ProdutoFormulario),
   },
   {
     path: 'categorias',
