@@ -1,0 +1,57 @@
+<section class="produtos">
+  <div class="produtos__barra">
+    <app-campo-busca
+      rotulo="Buscar produtos"
+      placeholder="Buscar por nome ou SKU"
+      (buscaAlterada)="atualizarBusca($event)"
+    />
+    <p-button
+      label="Novo produto"
+      icon="pi pi-plus"
+      severity="primary"
+      routerLink="/admin/produtos/novo"
+    />
+  </div>
+
+  <app-tabela
+    [colunas]="colunas"
+    [linhas]="produtosFiltrados()"
+    mensagemVazia="Nenhum produto encontrado."
+  >
+    <ng-template appTabelaCelula="produto" let-linha>
+      <div class="produto-celula">
+        <span class="produto-celula__identificacao">
+          <strong>{{ linha['nome'] }}</strong>
+          <small>SKU: {{ linha['sku'] }}</small>
+        </span>
+      </div>
+    </ng-template>
+
+    <ng-template appTabelaCelula="preco" let-linha>
+      {{ formatarMoeda(linha['preco']) }}
+    </ng-template>
+
+    <ng-template appTabelaCelula="acoes" let-linha>
+      <div class="produto-celula__acoes">
+        <p-button
+          label="Editar"
+          icon="pi pi-pencil"
+          severity="secondary"
+          [outlined]="true"
+          size="small"
+          [routerLink]="['/admin/produtos', linha['id'], 'editar']"
+          [ariaLabel]="'Editar ' + linha['nome']"
+        />
+        <p-button
+          label="Excluir"
+          icon="pi pi-trash"
+          severity="danger"
+          [outlined]="true"
+          size="small"
+          [ariaLabel]="'Excluir ' + linha['nome']"
+          (onClick)="excluirProduto(linha['id'])"
+        />
+      </div>
+    </ng-template>
+  </app-tabela>
+</section>
