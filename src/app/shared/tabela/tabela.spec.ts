@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ColunaTabela, LinhaTabela, Tabela, TemplateCelulaTabela } from './tabela';
 
@@ -10,10 +10,11 @@ describe('Tabela', () => {
   const linhas: LinhaTabela[] = [{ id: 'linha-1', nome: 'Produto de teste', preco: 20 }];
 
   @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [Tabela, TemplateCelulaTabela],
     template: `
       <app-tabela [colunas]="colunas" [linhas]="linhas">
-        <ng-template tabelaCelula="nome" let-linha>
+        <ng-template appTabelaCelula="nome" let-linha>
           <strong class="nome-personalizado">{{ linha['nome'] }}</strong>
         </ng-template>
       </app-tabela>

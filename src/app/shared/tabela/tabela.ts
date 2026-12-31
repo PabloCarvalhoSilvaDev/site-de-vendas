@@ -29,11 +29,11 @@ export interface ContextoCelulaTabela {
 }
 
 @Directive({
-  selector: 'ng-template[tabelaCelula]',
+  selector: 'ng-template[appTabelaCelula]',
   standalone: true,
 })
 export class TemplateCelulaTabela {
-  readonly tabelaCelula = input.required<string>();
+  readonly campo = input.required<string>({ alias: 'appTabelaCelula' });
   readonly template = inject(TemplateRef<ContextoCelulaTabela>);
 }
 
@@ -68,8 +68,6 @@ export class Tabela {
   }
 
   templateCelula(campo: string): TemplateRef<ContextoCelulaTabela> | null {
-    return (
-      this.templatesCelula().find((template) => template.tabelaCelula() === campo)?.template ?? null
-    );
+    return this.templatesCelula().find((template) => template.campo() === campo)?.template ?? null;
   }
 }
