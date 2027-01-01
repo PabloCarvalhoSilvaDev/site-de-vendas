@@ -1,0 +1,107 @@
+<section class="categoria-formulario-pagina">
+  <header class="categoria-formulario__cabecalho">
+    <h1>{{ titulo }}</h1>
+    <p>
+      {{
+        modoEdicao
+          ? 'Atualize os dados e salve as alterações.'
+          : 'Preencha os dados para adicionar à árvore de categorias.'
+      }}
+    </p>
+  </header>
+
+  @if (naoEncontrada) {
+    <div class="categoria-formulario__cartao">
+      <p>Esta categoria não foi encontrada.</p>
+      <p-button
+        label="Voltar para categorias"
+        severity="secondary"
+        [outlined]="true"
+        routerLink="/admin/categorias"
+      />
+    </div>
+  } @else {
+    <form
+      class="categoria-formulario__cartao"
+      [formGroup]="formulario"
+      (ngSubmit)="salvar()"
+      novalidate
+    >
+      @if (ehSubcategoria) {
+        <div class="categoria-formulario__campo">
+          <label class="campo-label" for="categoria-pai">
+            Categoria principal<span class="campo-asterisco" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="categoria-pai"
+            class="categoria-formulario__controle"
+            formControlName="categoriaPaiId"
+            [attr.aria-invalid]="
+              formulario.controls.categoriaPaiId.touched &&
+              formulario.controls.categoriaPaiId.invalid
+            "
+          >
+            <option value="" disabled>Selecione uma categoria</option>
+            @for (categoria of pais; track categoria.id) {
+              <option [value]="categoria.id">{{ categoria.nome }}</option>
+            }
+          </select>
+          @if (
+            formulario.controls.categoriaPaiId.touched &&
+            formulario.controls.categoriaPaiId.hasError('required')
+          ) {
+            <small class="campo-erro">Selecione a categoria principal.</small>
+          }
+        </div>
+      }
+
+      <div class="categoria-formulario__campo">
+        <label class="campo-label" for="categoria-nome">
+          Nome<span class="campo-asterisco" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="categoria-nome"
+          class="categoria-formulario__controle"
+          type="text"
+          formControlName="nome"
+          autocomplete="off"
+          [attr.aria-invalid]="formulario.controls.nome.touched && formulario.controls.nome.invalid"
+          (input)="erroNomeDuplicado = false"
+        />
+        @if (formulario.controls.nome.touched && formulario.controls.nome.hasError('required')) {
+          <small class="campo-erro">Informe o nome.</small>
+        } @else if (
+          formulario.controls.nome.touched && formulario.controls.nome.hasError('minlength')
+        ) {
+          <small class="campo-erro">O nome deve ter pelo menos 2 caracteres.</small>
+        }
+        @if (erroNomeDuplicado) {
+          <small class="campo-erro" role="alert">
+            Já existe uma categoria com esse nome neste nível da árvore.
+          </small>
+        }
+      </div>
+
+      <div class="categoria-formulario__acoes">
+        <p-button
+          label="Cancelar"
+          severity="secondary"
+          [outlined]="true"
+          routerLink="/admin/categorias"
+        />
+        <p-button
+          type="submit"
+          [label]="
+            modoEdicao
+              ? 'Salvar alterações'
+              : ehSubcategoria
+                ? 'Salvar subcategoria'
+                : 'Salvar categoria'
+          "
+          severity="primary"
+          [disabled]="formulario.invalid"
+        />
+      </div>
+    </form>
+  }
+</section>
