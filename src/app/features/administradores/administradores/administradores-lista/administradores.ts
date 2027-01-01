@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
-import { CampoBusca } from '../../../shared/campo-busca/campo-busca';
-import { ColunaTabela, Tabela, TemplateCelulaTabela } from '../../../shared/tabela/tabela';
-import { AdministradoresService } from './administradores.service';
+import { CampoBusca } from '../../../../shared/campo-busca/campo-busca';
+import { ColunaTabela, Tabela, TemplateCelulaTabela } from '../../../../shared/tabela/tabela';
+import { AdministradoresService } from '../administradores.service';
 
 @Component({
   selector: 'app-administradores',

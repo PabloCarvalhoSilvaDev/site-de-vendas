@@ -26,7 +26,33 @@ export const ADMINISTRADORES_ROUTES: Routes = [
   {
     path: 'categorias',
     title: 'Categorias',
-    loadComponent: () => import('./categorias/categorias').then((m) => m.Categorias),
+    loadComponent: () =>
+      import('./categorias/categorias-lista/categorias').then((m) => m.Categorias),
+  },
+  {
+    path: 'categorias/novo',
+    title: 'Criar categoria',
+    loadComponent: () =>
+      import('./categorias/categoria-formulario/categoria-formulario').then(
+        (m) => m.CategoriaFormulario,
+      ),
+  },
+  {
+    path: 'categorias/nova-subcategoria',
+    title: 'Criar subcategoria',
+    data: { tipoCategoria: 'subcategoria' },
+    loadComponent: () =>
+      import('./categorias/categoria-formulario/categoria-formulario').then(
+        (m) => m.CategoriaFormulario,
+      ),
+  },
+  {
+    path: 'categorias/:id/editar',
+    title: 'Editar categoria',
+    loadComponent: () =>
+      import('./categorias/categoria-formulario/categoria-formulario').then(
+        (m) => m.CategoriaFormulario,
+      ),
   },
   {
     path: 'estoque',
@@ -41,13 +67,16 @@ export const ADMINISTRADORES_ROUTES: Routes = [
   {
     path: 'administradores',
     title: 'Administradores',
-    loadComponent: () => import('./administradores/administradores').then((m) => m.Administradores),
+    loadComponent: () =>
+      import('./administradores/administradores-lista/administradores').then(
+        (m) => m.Administradores,
+      ),
   },
   {
     path: 'administradores/novo',
     title: 'Novo administrador',
     loadComponent: () =>
-      import('./administradores/novo-administrador/novo-administrador').then(
+      import('./administradores/administrador-formulario/novo-administrador').then(
         (m) => m.NovoAdministrador,
       ),
   },
@@ -55,7 +84,7 @@ export const ADMINISTRADORES_ROUTES: Routes = [
     path: 'administradores/:id/editar',
     title: 'Editar administrador',
     loadComponent: () =>
-      import('./administradores/novo-administrador/novo-administrador').then(
+      import('./administradores/administrador-formulario/novo-administrador').then(
         (m) => m.NovoAdministrador,
       ),
   },

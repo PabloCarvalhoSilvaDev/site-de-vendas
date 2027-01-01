@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { AdministradoresService } from './administradores.service';
+import { AdministradoresService } from '../administradores.service';
 import { Administradores } from './administradores';
 
 describe('Administradores', () => {
