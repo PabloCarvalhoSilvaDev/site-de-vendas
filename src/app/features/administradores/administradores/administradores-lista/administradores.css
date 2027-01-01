@@ -1,0 +1,36 @@
+.administradores {
+  width: 100%;
+}
+
+.administradores__barra {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.administradores__barra app-campo-busca {
+  flex: 1;
+  min-width: 0;
+}
+
+.administradores__barra p-button {
+  flex: 0 0 auto;
+}
+
+.administradores__acoes {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 40rem) {
+  .administradores__barra {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .administradores__barra p-button {
+    width: 100%;
+  }
+}

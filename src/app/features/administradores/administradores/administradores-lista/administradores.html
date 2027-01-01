@@ -1,0 +1,48 @@
+<section class="administradores">
+  <div class="administradores__barra">
+    <app-campo-busca
+      rotulo="Buscar administradores"
+      placeholder="Buscar por nome, e-mail, telefone ou ID"
+      (buscaAlterada)="atualizarBusca($event)"
+    />
+    <p-button
+      label="Novo administrador"
+      icon="pi pi-plus"
+      severity="primary"
+      routerLink="/admin/administradores/novo"
+    />
+  </div>
+
+  <app-tabela
+    [colunas]="colunas"
+    [linhas]="administradoresFiltrados()"
+    mensagemVazia="Nenhum administrador encontrado."
+  >
+    <ng-template appTabelaCelula="dataCadastro" let-linha>
+      {{ formatarDataCadastro(linha['dataCadastro']) }}
+    </ng-template>
+
+    <ng-template appTabelaCelula="acoes" let-linha>
+      <div class="administradores__acoes">
+        <p-button
+          label="Editar"
+          icon="pi pi-pencil"
+          severity="secondary"
+          [outlined]="true"
+          size="small"
+          [routerLink]="['/admin/administradores', linha['id'], 'editar']"
+          [ariaLabel]="'Editar ' + linha['nome']"
+        />
+        <p-button
+          label="Excluir"
+          icon="pi pi-trash"
+          severity="danger"
+          [outlined]="true"
+          size="small"
+          [ariaLabel]="'Excluir ' + linha['nome']"
+          (onClick)="excluirAdministrador(linha['id'], linha['nome'])"
+        />
+      </div>
+    </ng-template>
+  </app-tabela>
+</section>

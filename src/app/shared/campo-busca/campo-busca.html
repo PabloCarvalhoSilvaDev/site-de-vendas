@@ -1,0 +1,21 @@
+<div class="campo-busca">
+  <i class="pi pi-search campo-busca__icone" aria-hidden="true"></i>
+  <input
+    #campo
+    type="search"
+    [attr.aria-label]="rotulo()"
+    [placeholder]="placeholder()"
+    [value]="valor()"
+    (input)="aoDigitar($event)"
+  />
+  @if (valor()) {
+    <button
+      class="campo-busca__limpar"
+      type="button"
+      [attr.aria-label]="'Limpar ' + rotulo()"
+      (click)="limpar(campo)"
+    >
+      <i class="pi pi-times" aria-hidden="true"></i>
+    </button>
+  }
+</div>

@@ -1,0 +1,170 @@
+<section class="categorias">
+  <header class="categorias__cabecalho">
+    <div>
+      <h1>Categorias</h1>
+      <p>Organize as categorias e subcategorias dos seus produtos.</p>
+    </div>
+  </header>
+
+  <div class="categorias__barra">
+    <app-campo-busca
+      rotulo="Buscar categorias"
+      placeholder="Buscar categorias e subcategorias"
+      (buscaAlterada)="atualizarBusca($event)"
+    />
+    <div class="categorias__acoes">
+      <p-button
+        label="Criar categoria"
+        icon="pi pi-plus"
+        severity="primary"
+        routerLink="/admin/categorias/novo"
+      />
+    </div>
+  </div>
+
+  <div class="categorias__arvore">
+    <p-treetable
+      [value]="nosTabela()"
+      [tableStyle]="{ 'min-width': '38rem' }"
+      styleClass="categorias__tabela"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th scope="col">Categoria</th>
+          <th scope="col" class="categorias__coluna-acoes">Ações</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+        <tr [ttRow]="rowNode">
+          <td>
+            <p-treetabletoggler [rowNode]="rowNode" />
+            <i
+              class="pi"
+              [class.pi-folder]="rowData.tipo === 'Categoria'"
+              [class.pi-tag]="rowData.tipo === 'Subcategoria'"
+              aria-hidden="true"
+            ></i>
+            <strong [class.categorias__subcategoria]="rowData.tipo === 'Subcategoria'">
+              {{ rowData.nome }}
+            </strong>
+          </td>
+          <td class="categorias__coluna-acoes">
+            @if (rowData.categoriaPaiId === null) {
+              <p-button
+                icon="pi pi-plus"
+                severity="secondary"
+                [text]="true"
+                size="small"
+                [ariaLabel]="'Criar subcategoria em ' + rowData.nome"
+                [routerLink]="['/admin/categorias/nova-subcategoria']"
+                [queryParams]="{ categoriaPaiId: rowData.id }"
+              />
+            }
+            <p-button
+              icon="pi pi-pencil"
+              severity="secondary"
+              [text]="true"
+              size="small"
+              [ariaLabel]="'Editar ' + rowData.nome"
+              [routerLink]="['/admin/categorias', rowData.id, 'editar']"
+            />
+            <p-button
+              icon="pi pi-trash"
+              severity="danger"
+              [text]="true"
+              size="small"
+              [ariaLabel]="'Excluir ' + rowData.nome"
+              (onClick)="solicitarExclusao(rowData)"
+            />
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="2" class="categorias__vazio">
+            {{
+              termoBusca()
+                ? 'Nenhuma categoria ou subcategoria encontrada.'
+                : 'Nenhuma categoria cadastrada.'
+            }}
+          </td>
+        </tr>
+      </ng-template>
+    </p-treetable>
+  </div>
+
+  @if (erroExclusao() && !dialogRealocacaoVisivel()) {
+    <small class="categorias__erro" role="alert">{{ erroExclusao() }}</small>
+  }
+
+  <p-dialog
+    header="Excluir categoria"
+    [visible]="dialogRealocacaoVisivel()"
+    (visibleChange)="dialogRealocacaoVisivel.set($event)"
+    (onHide)="cancelarRealocacao()"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{ width: 'min(32rem, calc(100vw - 2rem))' }"
+  >
+    @if (categoriaPendenteExclusao(); as categoria) {
+      <div class="categorias__dialogo-conteudo">
+        <p>
+          <strong>{{ categoria.nome }}</strong> possui subcategorias. Escolha outra categoria
+          principal para realocá-las antes de excluir.
+        </p>
+
+        <ul class="categorias__lista-subcategorias">
+          @for (subcategoria of subcategoriasPendentes(); track subcategoria.id) {
+            <li>{{ subcategoria.nome }}</li>
+          }
+        </ul>
+
+        @if (destinosRealocacao().length > 0) {
+          <div class="categorias__campo-destino">
+            <label class="campo-label" for="categoria-destino">
+              Realocar para<span class="campo-asterisco" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="categoria-destino"
+              class="categorias__seletor-destino"
+              [value]="destinoId()"
+              (change)="selecionarDestino($event)"
+            >
+              <option value="" disabled>Selecione uma categoria</option>
+              @for (destino of destinosRealocacao(); track destino.id) {
+                <option [value]="destino.id">{{ destino.nome }}</option>
+              }
+            </select>
+          </div>
+        } @else {
+          <p class="categorias__aviso">
+            Não há outra categoria principal disponível. Crie uma categoria antes de excluir esta.
+          </p>
+        }
+
+        @if (erroExclusao()) {
+          <small class="categorias__erro" role="alert">{{ erroExclusao() }}</small>
+        }
+
+        <div class="categorias__dialogo-acoes">
+          <p-button
+            label="Cancelar"
+            severity="secondary"
+            [outlined]="true"
+            (onClick)="cancelarRealocacao()"
+          />
+          <p-button
+            label="Realocar e excluir"
+            icon="pi pi-trash"
+            severity="danger"
+            [disabled]="!destinoId() || destinosRealocacao().length === 0"
+            (onClick)="confirmarRealocacao()"
+          />
+        </div>
+      </div>
+    }
+  </p-dialog>
+</section>

@@ -9,12 +9,50 @@ export const ADMINISTRADORES_ROUTES: Routes = [
   {
     path: 'produtos',
     title: 'Produtos',
-    loadComponent: () => import('./produtos/produtos').then((m) => m.Produtos),
+    loadComponent: () => import('./produtos/produtos-lista/produtos').then((m) => m.Produtos),
+  },
+  {
+    path: 'produtos/novo',
+    title: 'Criar produto',
+    loadComponent: () =>
+      import('./produtos/produto-formulario/produto-formulario').then((m) => m.ProdutoFormulario),
+  },
+  {
+    path: 'produtos/:id/editar',
+    title: 'Editar produto',
+    loadComponent: () =>
+      import('./produtos/produto-formulario/produto-formulario').then((m) => m.ProdutoFormulario),
   },
   {
     path: 'categorias',
     title: 'Categorias',
-    loadComponent: () => import('./categorias/categorias').then((m) => m.Categorias),
+    loadComponent: () =>
+      import('./categorias/categorias-lista/categorias').then((m) => m.Categorias),
+  },
+  {
+    path: 'categorias/novo',
+    title: 'Criar categoria',
+    loadComponent: () =>
+      import('./categorias/categoria-formulario/categoria-formulario').then(
+        (m) => m.CategoriaFormulario,
+      ),
+  },
+  {
+    path: 'categorias/nova-subcategoria',
+    title: 'Criar subcategoria',
+    data: { tipoCategoria: 'subcategoria' },
+    loadComponent: () =>
+      import('./categorias/categoria-formulario/categoria-formulario').then(
+        (m) => m.CategoriaFormulario,
+      ),
+  },
+  {
+    path: 'categorias/:id/editar',
+    title: 'Editar categoria',
+    loadComponent: () =>
+      import('./categorias/categoria-formulario/categoria-formulario').then(
+        (m) => m.CategoriaFormulario,
+      ),
   },
   {
     path: 'estoque',
@@ -29,7 +67,26 @@ export const ADMINISTRADORES_ROUTES: Routes = [
   {
     path: 'administradores',
     title: 'Administradores',
-    loadComponent: () => import('./administradores/administradores').then((m) => m.Administradores),
+    loadComponent: () =>
+      import('./administradores/administradores-lista/administradores').then(
+        (m) => m.Administradores,
+      ),
+  },
+  {
+    path: 'administradores/novo',
+    title: 'Novo administrador',
+    loadComponent: () =>
+      import('./administradores/administrador-formulario/novo-administrador').then(
+        (m) => m.NovoAdministrador,
+      ),
+  },
+  {
+    path: 'administradores/:id/editar',
+    title: 'Editar administrador',
+    loadComponent: () =>
+      import('./administradores/administrador-formulario/novo-administrador').then(
+        (m) => m.NovoAdministrador,
+      ),
   },
   {
     path: 'auditoria',

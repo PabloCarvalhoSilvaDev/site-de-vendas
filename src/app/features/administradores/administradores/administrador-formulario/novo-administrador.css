@@ -1,0 +1,60 @@
+.novo-administrador {
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.novo-administrador__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.75rem;
+  background: var(--cor-superficie);
+}
+
+.novo-administrador__nao-encontrado {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.75rem;
+  background: var(--cor-superficie);
+}
+
+.novo-administrador__nao-encontrado p {
+  margin: 0;
+}
+
+.novo-administrador__aviso-senha {
+  color: var(--cor-texto-suave);
+  font-size: 0.8125rem;
+}
+
+.novo-administrador__grade {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.novo-administrador__formulario input[pInputText],
+.novo-administrador__formulario p-password {
+  width: 100%;
+}
+
+.novo-administrador__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--cor-borda);
+}
+
+@media (max-width: 40rem) {
+  .novo-administrador__formulario {
+    padding: 1rem;
+  }
+}

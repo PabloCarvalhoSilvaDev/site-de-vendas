@@ -1,0 +1,163 @@
+<div class="produto-formulario-pagina">
+  @if (produtoNaoEncontrado()) {
+    <section class="produto-formulario__nao-encontrado">
+      <p>O produto não foi encontrado.</p>
+      <p-button
+        label="Voltar para produtos"
+        severity="secondary"
+        [outlined]="true"
+        routerLink="/admin/produtos"
+      />
+    </section>
+  } @else {
+    <form class="produto-formulario" [formGroup]="formulario" (ngSubmit)="salvar()">
+      <div class="produto-formulario__grade">
+        <div class="produto-formulario__campo produto-formulario__campo--largura-total">
+          <label class="campo-label" for="produto-nome">
+            Nome<span class="campo-asterisco" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="produto-nome"
+            class="produto-formulario__controle"
+            type="text"
+            formControlName="nome"
+            autocomplete="off"
+            [attr.aria-invalid]="
+              formulario.controls.nome.touched && formulario.controls.nome.invalid
+            "
+          />
+          @if (formulario.controls.nome.touched && formulario.controls.nome.hasError('required')) {
+            <small class="campo-erro">Informe o nome do produto.</small>
+          } @else if (
+            formulario.controls.nome.touched && formulario.controls.nome.hasError('minlength')
+          ) {
+            <small class="campo-erro">O nome deve ter pelo menos 2 caracteres.</small>
+          }
+        </div>
+
+        <div class="produto-formulario__campo produto-formulario__campo--largura-total">
+          <label class="campo-label" for="produto-sku">
+            SKU<span class="campo-asterisco" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="produto-sku"
+            class="produto-formulario__controle"
+            type="text"
+            formControlName="sku"
+            autocomplete="off"
+            [attr.aria-invalid]="formulario.controls.sku.touched && formulario.controls.sku.invalid"
+          />
+          @if (formulario.controls.sku.touched && formulario.controls.sku.hasError('required')) {
+            <small class="campo-erro">Informe o SKU do produto.</small>
+          }
+        </div>
+
+        <div class="produto-formulario__campo">
+          <label class="campo-label" for="produto-preco">
+            Preço<span class="campo-asterisco" aria-hidden="true">*</span>
+          </label>
+          <div class="produto-formulario__entrada-com-prefixo">
+            <span aria-hidden="true">R$</span>
+            <input
+              id="produto-preco"
+              class="produto-formulario__controle"
+              type="number"
+              min="0.01"
+              step="0.01"
+              formControlName="preco"
+              [attr.aria-invalid]="
+                formulario.controls.preco.touched && formulario.controls.preco.invalid
+              "
+            />
+          </div>
+          @if (
+            formulario.controls.preco.touched && formulario.controls.preco.hasError('required')
+          ) {
+            <small class="campo-erro">Informe o preço.</small>
+          } @else if (
+            formulario.controls.preco.touched && formulario.controls.preco.hasError('min')
+          ) {
+            <small class="campo-erro">O preço deve ser maior que zero.</small>
+          }
+        </div>
+
+        <div class="produto-formulario__campo">
+          <label class="campo-label" for="produto-estoque">
+            Estoque<span class="campo-asterisco" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="produto-estoque"
+            class="produto-formulario__controle"
+            type="number"
+            min="0"
+            step="1"
+            formControlName="estoque"
+            [attr.aria-invalid]="
+              formulario.controls.estoque.touched && formulario.controls.estoque.invalid
+            "
+          />
+          @if (
+            formulario.controls.estoque.touched && formulario.controls.estoque.hasError('required')
+          ) {
+            <small class="campo-erro">Informe a quantidade em estoque.</small>
+          } @else if (
+            formulario.controls.estoque.touched && formulario.controls.estoque.hasError('min')
+          ) {
+            <small class="campo-erro">O estoque não pode ser negativo.</small>
+          } @else if (
+            formulario.controls.estoque.touched && formulario.controls.estoque.hasError('pattern')
+          ) {
+            <small class="campo-erro">Informe uma quantidade inteira.</small>
+          }
+        </div>
+
+        <div class="produto-formulario__campo produto-formulario__campo--largura-total">
+          <label class="campo-label" for="produto-categoria">
+            Categoria<span class="campo-asterisco" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="produto-categoria"
+            class="produto-formulario__controle"
+            type="text"
+            formControlName="categoria"
+            autocomplete="off"
+            [attr.aria-invalid]="
+              formulario.controls.categoria.touched && formulario.controls.categoria.invalid
+            "
+          />
+          @if (
+            formulario.controls.categoria.touched &&
+            formulario.controls.categoria.hasError('required')
+          ) {
+            <small class="campo-erro">Informe a categoria do produto.</small>
+          }
+        </div>
+
+        <div class="produto-formulario__campo produto-formulario__campo--largura-total">
+          <label class="campo-label" for="produto-descricao">Descrição</label>
+          <textarea
+            id="produto-descricao"
+            class="produto-formulario__controle produto-formulario__descricao"
+            rows="4"
+            formControlName="descricao"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="produto-formulario__acoes">
+        <p-button
+          label="Cancelar"
+          severity="secondary"
+          [outlined]="true"
+          routerLink="/admin/produtos"
+        />
+        <p-button
+          type="submit"
+          [label]="modoEdicao() ? 'Salvar alterações' : 'Cadastrar produto'"
+          severity="primary"
+          [disabled]="formulario.invalid"
+        />
+      </div>
+    </form>
+  }
+</div>
