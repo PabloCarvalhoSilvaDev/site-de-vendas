@@ -11,7 +11,7 @@ export const ADMINISTRADORES_ROUTES: Routes = [
     title: 'Produtos',
     loadComponent: () => import('./produtos/produtos-lista/produtos').then((m) => m.Produtos),
   },
-    {
+  {
     path: 'produtos/novo',
     title: 'Criar produto',
     loadComponent: () =>
@@ -42,6 +42,22 @@ export const ADMINISTRADORES_ROUTES: Routes = [
     path: 'administradores',
     title: 'Administradores',
     loadComponent: () => import('./administradores/administradores').then((m) => m.Administradores),
+  },
+  {
+    path: 'administradores/novo',
+    title: 'Novo administrador',
+    loadComponent: () =>
+      import('./administradores/novo-administrador/novo-administrador').then(
+        (m) => m.NovoAdministrador,
+      ),
+  },
+  {
+    path: 'administradores/:id/editar',
+    title: 'Editar administrador',
+    loadComponent: () =>
+      import('./administradores/novo-administrador/novo-administrador').then(
+        (m) => m.NovoAdministrador,
+      ),
   },
   {
     path: 'auditoria',
